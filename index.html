@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Sorpresa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            /* La transición suave se activa al cargar */
+            transition: background-color 1s ease; 
+            text-align: center;
+        }
+        .contenedor {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1 id="titulo">Cargando color...</h1>
+    </div>
+
+    <script>
+        // Esta función se ejecuta sola apenas abre la página
+        window.onload = function() {
+            const arcoiris = [
+                { nombre: "ROJO", hex: "#FF0000" },
+                { nombre: "NARANJA", hex: "#FF7F00" },
+                { nombre: "AMARILLO", hex: "#FFFF00" },
+                { nombre: "VERDE", hex: "#00FF00" },
+                { nombre: "AZUL", hex: "#0000FF" },
+                { nombre: "AÑIL", hex: "#4B0082" },
+                { nombre: "VIOLETA", hex: "#9400D3" }
+            ];
+
+            // Selección al azar
+            const indice = Math.floor(Math.random() * arcoiris.length);
+            const resultado = arcoiris[indice];
+
+            // Aplicar cambios automáticamente
+            document.body.style.backgroundColor = resultado.hex;
+            document.getElementById("titulo").innerText = "TU COLOR ES " + resultado.nombre;
+            document.getElementById("titulo").style.color = resultado.hex;
+        };
+    </script>
+</body>
+</html>
